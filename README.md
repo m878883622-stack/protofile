@@ -1,8 +1,20 @@
 # Muhammadqodir Qodirov — Portfolio
 
-React + TypeScript + Vite asosidagi frontend portfolio.
+React + TypeScript + Vite asosidagi portfolio. GitHub Pages uchun avtomatik deploy workflow qo‘shilgan.
 
-## Ishga tushirish
+## GitHub'ga joylash
+
+1. ZIP faylni oching.
+2. Ichidagi `muhammadqodir-portfolio` papkasiga kiring.
+3. Shu papka ICHIDAGI barcha fayl va papkalarni GitHub repository (`protofile`) ning asosiy joyiga yuklang. `src`, `public` (bo‘lsa), `index.html`, `package.json`, `vite.config.ts` va `.github` papkalari repository root'da turishi kerak.
+4. GitHub repository → **Settings → Pages → Build and deployment → Source** bo‘limida **GitHub Actions** ni tanlang.
+5. **Actions** bo‘limini oching. `Deploy Portfolio to GitHub Pages` jarayoni tugashini kuting. Yashil belgi chiqqach sayt yangilanadi.
+
+Workflow `main` branch'ga push qilinganda avtomatik ishlaydi. Repository branch'i `main` bo‘lishi kerak. Agar sizda branch nomi boshqacha bo‘lsa, `.github/workflows/deploy.yml` ichidagi `branches: [main]` ni o‘sha nomga almashtiring.
+
+## Kompyuterda ishga tushirish (ixtiyoriy)
+
+Node.js 20 yoki undan yangisini o‘rnating, loyiha papkasida terminal ochib:
 
 ```bash
 npm install
@@ -15,24 +27,12 @@ Production build:
 npm run build
 ```
 
-Build natijasi `dist/` papkasida yaratiladi.
+Natija `dist/` papkasida yaratiladi.
 
-## Email xabarlarini real yuborish
+## Kontakt formasini emailga yuborish
 
-GitHub Pages backend ishlatmaydi. Kontakt formasini ishlatish uchun [EmailJS](https://www.emailjs.com/) xizmatidan foydalaning:
+GitHub Pages backend ishlatmaydi. Kontakt formasidan haqiqiy email yuborish uchun EmailJS hisobini sozlash kerak. `.env.example` faylidan `.env` yarating va EmailJS qiymatlarini kiriting. GitHub Actions orqali build qilishda kerakli `VITE_EMAILJS_*` qiymatlarini repository Settings → Secrets and variables → Actions orqali workflow'ga uzatish kerak.
 
-1. EmailJS hisobini oching va email service ulang.
-2. Email template yarating. Template ichida `{{from_name}}`, `{{reply_to}}`, `{{message}}` maydonlaridan foydalaning.
-3. `.env.example` faylidan `.env` yarating va uchta qiymatni to‘ldiring.
-4. Lokal tekshirish uchun `npm run dev` ishlating.
-5. GitHub Pages build jarayonida shu uchta `VITE_EMAILJS_*` qiymatni GitHub repository Settings → Secrets and variables → Actions → Variables bo‘limiga qo‘shib, workflow build komandasi oldidan environment sifatida uzating.
+## Login haqida
 
-Vite `VITE_` qiymatlarini frontend bundle ichiga qo‘shadi. EmailJS public key ommaga ko‘rinishi kutiladi; maxfiy parol yoki private key joylamang. EmailJS template va service sozlamalarida spam himoyasini yoqing.
-
-## GitHub Pages
-
-Vite loyihasini GitHub Pages'ga chiqarish uchun GitHub Actions workflow yarating. `vite.config.ts` dagi `base: './'` repository subpath bilan mos asset yo‘llarini yaratadi.
-
-## Muhim eslatma
-
-Kirish oynasi hozircha faqat frontend demo. U haqiqiy login, parol tekshirish, sessiya yoki himoyalangan admin panel bermaydi. Haqiqiy autentifikatsiya uchun server yoki Firebase/Supabase kabi auth xizmati kerak. Demo parolni localStorage'ga saqlamaydi.
+Login oynasi frontend demo hisoblanadi. Haqiqiy foydalanuvchi autentifikatsiyasi yoki xavfsiz akkaunt tizimi emas.
