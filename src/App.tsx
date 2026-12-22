@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2,
@@ -22,7 +22,7 @@ const skills = [
   { name: 'Git & GitHub', level: 'Version control', icon: '06' },
 ]
 
-const reveal = {
+const reveal: Variants = {
   hidden: { opacity: 0, y: 28 },
   visible: { opacity: 1, y: 0, transition: { duration: .65, ease: [0.22, 1, 0.36, 1] } }
 }
