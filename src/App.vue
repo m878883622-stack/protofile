@@ -262,10 +262,13 @@ const contactName = ref('')
 const contactEmail = ref('')
 const contactMessage = ref('')
 const contactStatus = ref('')
-const adminOpen = ref(false)
+const adminRoute = '/protofile/admin/login/Qodirov@@@20107744'
+const currentPath = window.location.pathname.replace(/\/+$/, '')
+const isAdminRoute = currentPath === adminRoute
+const adminOpen = ref(isAdminRoute)
 const adminPassword = ref('')
-const hasAdminPin = ref(!!hasAdminPin)
-const adminLoggedIn = ref(false)
+const hasAdminPin = ref(!!localStorage.getItem('portfolio_admin_pin'))
+const adminLoggedIn = ref(isAdminRoute)
 const adminError = ref('')
 const submissions = ref(JSON.parse(localStorage.getItem('portfolio_submissions') || '[]'))
 
